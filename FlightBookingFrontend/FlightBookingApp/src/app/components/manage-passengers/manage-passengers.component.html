@@ -1,0 +1,102 @@
+<div class="d-flex">
+    <!-- Sidebar -->
+    <div class="admin-sidebar bg-light shadow-sm">
+      <app-admin-sidebar></app-admin-sidebar>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="admin-main-content p-3 flex-grow-1">
+      <app-admin-header></app-admin-header>
+      
+      <!-- Flight ID Input Section -->
+      <div *ngIf="passengers.length === 0; else passengersList" class="card mt-3 border-0 shadow-sm rounded-3">
+        <div class="card-header bg-dark text-white rounded-top-3">
+          <h5 class="mb-0 fw-semibold">Passenger Lookup</h5>
+        </div>
+        <div class="card-body p-4">
+          <h3 class="mb-3 fw-bold text-primary">Enter Flight Details</h3>
+          <div class="row g-3 align-items-center">
+            <div class="col-md-8">
+              <div class="input-group">
+                <span class="input-group-text bg-primary text-white"><i class="bi bi-airplane"></i></span>
+                <input type="text" class="form-control form-control-lg" [(ngModel)]="flightId" placeholder="Enter Flight ID">
+              </div>
+            </div>
+            <div class="col-md-4">
+              <button class="btn btn-primary btn-lg w-100" (click)="getPassengers(flightId)">
+                <i class="bi bi-search me-2"></i>Get Passengers
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Passengers List Section -->
+      <ng-template #passengersList>
+        <div class="card mt-3 border-0 shadow-sm rounded-3">
+          <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center rounded-top-3 p-3">
+            <div class="d-flex align-items-center">
+              <i class="bi bi-people-fill me-2 fs-4"></i>
+              <h5 class="mb-0 fw-semibold">Flight Passengers</h5>
+            </div>
+            <div class="input-group input-group-sm" style="max-width: 250px;">
+              <span class="input-group-text bg-light"><i class="bi bi-search text-muted"></i></span>
+              <input type="text" class="form-control" [(ngModel)]="searchText" placeholder="Filter passengers">
+            </div>
+          </div>
+          
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th scope="col" class="fw-semibold"><i class="bi bi-person-badge me-1"></i>Passenger ID</th>
+                    <th scope="col" class="fw-semibold"><i class="bi bi-bookmark me-1"></i>Booking ID</th>
+                    <th scope="col" class="fw-semibold"><i class="bi bi-person me-1"></i>Name</th>
+                    <th scope="col" class="fw-semibold"><i class="bi bi-calendar-event me-1"></i>Age</th>
+                    <th scope="col" class="fw-semibold"><i class="bi bi-geo me-1"></i>Seat Number</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let passenger of passengers | filter: searchText | paginate: { itemsPerPage: 10, currentPage: page };">
+                    <td class="text-nowrap fw-medium">{{ passenger.passengerId }}</td>
+                    <td class="text-nowrap">{{ passenger.bookingId }}</td>
+                    <td class="text-nowrap fw-medium">{{ passenger.name }}</td>
+                    <td class="text-nowrap">{{ passenger.age }}</td>
+                    <td class="text-nowrap">
+                      <span class="badge bg-info text-dark">{{ passenger.seatNumber }}</span>
+                    </td>
+                  </tr>
+                  <tr *ngIf="passengers.length === 0">
+                    <td colspan="5" class="text-center py-4">
+                      <div class="alert alert-info mb-0">
+                        <i class="bi bi-info-circle me-2"></i>No passengers available for this flight
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <div class="card-footer bg-light d-flex justify-content-center py-3">
+            <pagination-controls 
+              (pageChange)="page = $event"
+              previousLabel="Previous"
+              nextLabel="Next"
+              class="pagination-sm">
+            </pagination-controls>
+          </div>
+          
+          <div class="card-footer bg-white d-flex justify-content-between align-items-center py-3 border-top">
+            <button class="btn btn-outline-secondary" (click)="passengers = []">
+              <i class="bi bi-arrow-left me-2"></i>New Search
+            </button>
+            <div class="text-muted small">
+              Total: {{ passengers.length }} passengers
+            </div>
+          </div>
+        </div>
+      </ng-template>
+    </div>
+  </div>

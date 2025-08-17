@@ -1,0 +1,81 @@
+<div class="d-flex">
+  <!-- Sidebar -->
+  <div class="admin-sidebar bg-light shadow-sm">
+    <app-admin-sidebar></app-admin-sidebar>
+  </div>
+  
+  <!-- Main Content -->
+  <div class="admin-main-content p-3 flex-grow-1">
+    <app-admin-header></app-admin-header>
+    
+    <!-- Users List Section -->
+    <div class="card mt-3 border-0 shadow-sm rounded-3">
+      <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center rounded-top-3 p-3">
+        <div class="d-flex align-items-center">
+          <i class="bi bi-people-fill me-2 fs-4"></i>
+          <h5 class="mb-0 fw-semibold">All Users</h5>
+        </div>
+        <div class="input-group input-group-sm" style="max-width: 250px;">
+          <span class="input-group-text bg-light"><i class="bi bi-search text-muted"></i></span>
+          <input type="text" class="form-control" [(ngModel)]="searchText" placeholder="Filter users">
+        </div>
+      </div>
+      
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th scope="col" class="fw-semibold"><i class="bi bi-person-badge me-1"></i>User ID</th>
+                <th scope="col" class="fw-semibold"><i class="bi bi-person me-1"></i>Name</th>
+                <th scope="col" class="fw-semibold"><i class="bi bi-envelope me-1"></i>Email</th>
+                <th scope="col" class="fw-semibold"><i class="bi bi-telephone me-1"></i>Phone</th>
+                <th scope="col" class="fw-semibold"><i class="bi bi-gear me-1"></i>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let user of users | filter: searchText | paginate: { itemsPerPage: 10, currentPage: page };">
+                <td class="text-nowrap fw-medium">{{ user.userID }}</td>
+                <td class="text-nowrap fw-medium">{{ user.name }}</td>
+                <td class="text-nowrap">{{ user.email }}</td>
+                <td class="text-nowrap">{{ user.phone }}</td>
+                <td class="text-nowrap">
+                  <div class="btn-group btn-group-sm">
+                    <button class="btn btn-outline-primary" title="Edit">
+                      <i class="bi bi-pencil"></i>
+                    </button>
+                    <button class="btn btn-outline-danger" title="Delete">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr *ngIf="users?.length === 0">
+                <td colspan="5" class="text-center py-4">
+                  <div class="alert alert-info mb-0">
+                    <i class="bi bi-info-circle me-2"></i>No users available
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      
+      <div class="card-footer bg-light d-flex justify-content-center py-3">
+        <pagination-controls 
+          (pageChange)="page = $event"
+          previousLabel="Previous"
+          nextLabel="Next"
+          class="pagination-sm">
+        </pagination-controls>
+      </div>
+      
+      <div class="card-footer bg-white d-flex justify-content-between align-items-center py-3 border-top">
+        <div class="text-muted small">
+          Total: {{ users.length || 0 }} users
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

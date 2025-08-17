@@ -1,0 +1,86 @@
+<div class="bg-image d-flex align-items-center justify-content-center vh-100" style="background-image: url('assets/green-plane.jpg'); background-size: cover;">
+    <div class="card p-4 shadow-lg bg-transparent" style="width: 400px; background-color: rgba(255, 255, 255, 0.2); backdrop-filter: blur(3px);">
+      <h3 class="text-center mb-4 text-white">Register</h3>
+      <form [formGroup]="registerForm" (ngSubmit)="Register()">
+        
+        <div class="form-group mb-3">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Name"
+            formControlName="name"
+            required
+          />
+          <div *ngIf="registerForm.get('name')?.touched && registerForm.get('name')?.invalid">
+             <small class="text-danger" *ngIf="registerForm.get('name')?.errors?.['required']">&nbsp;&#8226;&nbsp;Name is required.</small>
+             <small class="text-danger" *ngIf="registerForm.get('name')?.errors?.['minlength']">&nbsp;&#8226;&nbsp;Name must be at least 3 characters long.</small>
+             <small class="text-danger" *ngIf="registerForm.get('name')?.errors?.['pattern']">&nbsp;&#8226;&nbsp;Name must contain only alphabetic characters.</small>
+          </div>
+        </div>
+  
+        <div class="form-group mb-3">
+          <input
+            type="email"
+            class="form-control"
+            placeholder="Email"
+            formControlName="email"
+            required
+          />
+          <div *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.invalid">
+            <small class="text-danger" *ngIf="registerForm.get('email')?.errors?.['required']">&nbsp;&#8226;&nbsp;Email is required.</small>
+            <small class="text-danger" *ngIf="registerForm.get('email')?.errors?.['email']">&nbsp;&#8226;&nbsp;Enter a valid email.</small>
+           </div>
+        </div>
+  
+        <div class="form-group mb-3">
+          <input
+            type="tel"
+            class="form-control"
+            placeholder="Phone"
+            formControlName="phone"
+            required
+          />
+          <div *ngIf="registerForm.get('phone')?.touched && registerForm.get('phone')?.invalid">
+            <small class="text-danger" *ngIf="registerForm.get('phone')?.errors?.['required']">&nbsp;&#8226;&nbsp;Phone number is required.</small>
+            <small class="text-danger" *ngIf="registerForm.get('phone')?.errors?.['pattern']">&nbsp;&#8226;&nbsp;Enter a valid Phone number.</small>
+           </div>
+        </div>
+  
+        <div class="form-group mb-3">
+          <input
+            type="password"
+            class="form-control"
+            placeholder="Password"
+            formControlName="password"
+            required
+          />
+          <div *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.invalid">
+            <small class="text-danger" *ngIf="registerForm.get('password')?.errors?.['required']">&nbsp;&#8226;&nbsp;Password is required.</small>
+            <small class="text-danger" *ngIf="registerForm.get('password')?.errors?.['pattern']">&nbsp;&#8226;&nbsp; Password must be at least 8 characters long and include at least one uppercase letter, one lowercase letter, one digit, and one special character.</small>
+           </div>
+        </div>
+  
+        <div class="form-group mb-4">
+          <select class="form-select" formControlName="role" required>
+            <option value="" disabled selected>Select Role</option>
+            <option value="User">User</option>
+            <option value="Admin">Admin</option>
+          </select>
+          <div *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.invalid">
+            <small class="text-danger" *ngIf="registerForm.get('password')?.errors?.['required']">&nbsp;&#8226;&nbsp;Role is required.</small>
+           </div>
+        </div>
+  
+        <button type="submit" class="btn btn-dark w-100 mb-2" [disabled]="registerForm.invalid">Register</button>
+  
+        <div class="text-center">
+          <span style="color: white;">Already have an account? </span>
+          <a href="/login" class="text-decoration-none">Login</a>
+        </div>
+        <div  *ngIf="errorMessage" class="error-message text-center">
+          {{ errorMessage }}
+        </div>
+      </form>
+    </div>
+  </div>
+  

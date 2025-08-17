@@ -1,0 +1,91 @@
+<div class="d-flex">
+    <!-- Sidebar -->
+    <div class="admin-sidebar bg-light shadow-sm">
+      <app-admin-sidebar></app-admin-sidebar>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="admin-main-content p-3 flex-grow-1">
+      <app-admin-header></app-admin-header>
+      
+      <div class="card mt-3 border-0 shadow-sm rounded-3">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center rounded-top-3 p-3">
+          <div class="d-flex align-items-center">
+            <i class="bi bi-credit-card me-2 fs-5"></i>
+            <h5 class="mb-0 fw-semibold">All Payments</h5>
+          </div>
+          <div class="input-group input-group-sm" style="max-width: 250px;">
+            <span class="input-group-text bg-light">
+              <i class="bi bi-search text-muted"></i>
+            </span>
+            <input type="text" class="form-control" [(ngModel)]="searchText" placeholder="Filter payments">
+          </div>
+        </div>
+        
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th scope="col" class="fw-semibold"><i class="bi bi-hash me-1"></i>Payment ID</th>
+                  <th scope="col" class="fw-semibold"><i class="bi bi-currency-rupee me-1"></i>Amount</th>
+                  <th scope="col" class="fw-semibold"><i class="bi bi-calendar-date me-1"></i>Payment Date</th>
+                  <th scope="col" class="fw-semibold"><i class="bi bi-wallet2 me-1"></i>Payment Method</th>
+                  <th scope="col" class="fw-semibold"><i class="bi bi-check-circle me-1"></i>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let payment of payments | filter: searchText | paginate: { itemsPerPage: 10, currentPage: page };">
+                  <td class="text-nowrap fw-medium">{{ payment.paymentId }}</td>
+                  <td class="text-nowrap fw-bold">{{ payment.amountPaid | currency: 'INR' }}</td>
+                  <td class="text-nowrap">{{ payment.paymentDate | date: 'MMM d, yyyy, h:mm a' }}</td>
+                  <td class="text-nowrap">
+                    <span class="badge bg-light text-dark border">
+                      <i class="bi me-1" [ngClass]="{
+                        'bi-credit-card': payment.paymentMethod === 'Credit Card',
+                        'bi-credit-card-2-front': payment.paymentMethod === 'Debit Card',
+                       'bi-bank': payment.paymentMethod === 'UPI',
+                       
+                      }"></i>
+                      {{ payment.paymentMethod }}
+                    </span>
+                  </td>
+                  <td class="text-nowrap">
+                    <span class="badge me-2" [ngClass]="{
+                      'bg-success': payment.paymentStatus === 'Paid',
+                      'bg-warning text-dark': payment.paymentStatus === 'Pending',
+                      'bg-danger': payment.paymentStatus === 'Refund'
+                    }">
+                      <i class="bi me-1" [ngClass]="{
+                        'bi-check-circle-fill': payment.paymentStatus === 'Paid',
+                        'bi-hourglass-split': payment.paymentStatus === 'Pending',
+                        'bi-arrow-counterclockwise': payment.paymentStatus === 'Refund'
+                      }"></i>
+                      {{ payment.paymentStatus }}
+                    </span>
+                  </td>
+                </tr>
+                <tr *ngIf="payments?.length === 0">
+                  <td colspan="5" class="text-center py-4">
+                    <div class="alert alert-info mb-0">
+                      <i class="bi bi-info-circle-fill me-2"></i>No payments available
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        
+        <div class="card-footer bg-light d-flex justify-content-center py-3">
+          
+          <pagination-controls 
+            (pageChange)="page = $event"
+            previousLabel="Previous"
+            nextLabel="Next"
+            class="pagination-sm">
+          </pagination-controls>
+        </div>
+      </div>
+    </div>
+  </div>

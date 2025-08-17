@@ -1,0 +1,85 @@
+
+  .admin-sidebar {
+    width: 220px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow-y: auto;
+  }
+
+  .admin-main-content {
+    margin-left: 250px;
+    min-height: 100vh;
+    background-color: #f8f9fa;
+    width: 100%;
+   
+  }
+
+  .card {
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .table th,
+  .table td {
+    padding: 8px 12px;
+    vertical-align: middle;
+    font-size: 0.875rem;
+  }
+
+  .table th {
+    background-color: #e9ecef;
+    border-bottom: 1px solid #dee2e6;
+  }
+
+  .table tbody tr:hover {
+    background-color: #f1f3f5;
+  }
+
+  .btn-sm {
+    padding: 4px 8px;
+    font-size: 0.75rem;
+  }
+
+  .form-control {
+    font-size: 0.875rem;
+    padding: 6px 10px;
+  }
+
+  .form-label {
+    font-size: 0.875rem;
+    margin-bottom: 4px;
+  }
+
+  .modal-content {
+    max-width: 100%;
+  }
+
+  @media (max-width: 768px) {
+    .admin-sidebar {
+      width: 180px;
+      transform: translateX(-180px);
+      transition: transform 0.3s ease;
+    }
+
+    .admin-main-content {
+      margin-left: 0;
+    }
+
+    .table th,
+    .table td {
+      padding: 6px 8px;
+      font-size: 0.75rem;
+    }
+
+    .btn-sm {
+      padding: 3px 6px;
+      font-size: 0.7rem;
+    }
+
+    .form-control,
+    .form-label {
+      font-size: 0.8rem;
+    }
+  }

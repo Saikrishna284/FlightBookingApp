@@ -1,0 +1,47 @@
+body {
+    background-color: #f8f9fa;
+    font-family:  sans-serif;
+  }
+  
+ 
+  .card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1) !important;
+  }
+  
+  .input-group .btn {
+    min-width: 50px;
+  }
+  
+  
+  .bg-light.rounded {
+    border: 1px solid #e9ecef;
+  }
+  
+
+  .btn-success {
+    padding: 12px;
+    font-weight: 500;
+  }
+  
+
+  .spinner-border {
+    width: 3rem;
+    height: 3rem;
+  }
+  
+
+  h4, h5 {
+    font-weight: 600;
+    color: #343a40;
+  }
+  
+  .form-label {
+    color: #495057;
+  }
+  
+  

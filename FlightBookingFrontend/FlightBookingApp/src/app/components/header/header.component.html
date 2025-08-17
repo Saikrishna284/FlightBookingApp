@@ -1,0 +1,61 @@
+
+<nav class="navbar navbar-dark bg-dark sticky-top shadow-sm">
+  <div class="container-fluid align-items-center">
+    <!-- Navbar Brand -->
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <img
+        class="logo"
+        src="/assets/SuperTravels-logo.png"
+        alt="SuperTravels Logo"
+      />
+      
+    </a>
+
+    <!-- Toggler for Mobile -->
+    <button
+      class="navbar-toggler border-0"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar Links -->
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav align-items-center">
+        <ng-container *ngIf="isAuthenticated; else loggedOut">
+          <li class="nav-item">
+            <a class="nav-link text-white custom-hover px-3 py-2" href="/search-flights">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white custom-hover px-3 py-2" href="/profile">Profile</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white custom-hover px-3 py-2" href="/mybookings">My Bookings</a>
+          </li>
+
+          <li class="nav-item">
+            <a
+              class="nav-link text-white custom-hover px-3 py-2"
+              (click)="onLogout()"
+              style="cursor: pointer;"
+              >Logout</a
+            >
+          </li>
+        </ng-container>
+        <ng-template #loggedOut>
+          <li class="nav-item">
+            <a class="nav-link text-white custom-hover px-3 py-2" href="/register">Register</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white custom-hover px-3 py-2" href="/login">Login</a>
+          </li>
+        </ng-template>
+      </ul>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,29 @@
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    overflow-y: auto;
+  }
+
+  .nav-link.active {
+    background-color: #007bff;
+    border-radius: 5px;
+  }
+  .nav-link:hover {
+    background-color: #495057;
+    border-radius: 5px;
+  }
+  .logo {
+    width: 200px;
+    height: 30px;
+    margin-top: 10px;
+    margin-bottom: 40px;
+    object-fit: cover;
+    mix-blend-mode: screen;
+    transition: transform 0.3s ease;
+  }
+  
+  .navbar-brand:hover .logo {
+    transform: scale(1.1);
+  }

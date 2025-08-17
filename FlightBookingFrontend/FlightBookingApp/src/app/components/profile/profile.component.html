@@ -1,0 +1,102 @@
+<app-header *ngIf="role === 'User'"></app-header>
+
+<div class="d-flex">
+  <!-- Sidebar -->
+  <div class="admin-sidebar bg-light shadow-sm" *ngIf="role === 'Admin'">
+    <app-admin-sidebar></app-admin-sidebar>
+  </div>
+<div class="p-3 flex-grow-1"  [ngClass]="{'admin-main-content': role === 'Admin'}">
+<div class="container mt-1 mb-5">
+  <app-admin-header *ngIf="role === 'Admin'"></app-admin-header>
+  <div class="card profile-card shadow-lg border-0 rounded-4 p-4 animate__animated animate__fadeIn mt-5">
+    <div class="profile-header text-center mb-4">
+      <h3 class="display-6 fw-bold text-dark">User Profile</h3>
+      <p class="text-muted">Manage your personal information</p>
+    </div>
+
+    <!-- Show User Info or Confirmation or Edit Form -->
+    <div class="profile-body" *ngIf="!editMode && !toggle; else templateSwitch">
+      <div class="profile-info bg-light p-4 rounded-3">
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <p class="mb-0"><strong>Name:</strong></p>
+            <p class="text-dark">{{ user.name }}</p>
+          </div>
+          <div class="col-md-4 mb-3">
+            <p class="mb-0"><strong>Email:</strong></p>
+            <p class="text-dark">{{ user.email }}</p>
+          </div>
+          <div class="col-md-4 mb-3">
+            <p class="mb-0"><strong>Phone:</strong></p>
+            <p class="text-dark">{{ user.phone }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="d-flex justify-content-between mt-4 gap-3">
+        <button class="btn btn-primary btn-lg w-100 fw-semibold" (click)="toggleEdit()">
+          <i class="bi bi-pencil-square me-2"></i>Edit Profile
+        </button>
+        <button class="btn btn-outline-danger btn-lg w-100 fw-semibold" (click)="deleteToggle()">
+          <i class="bi bi-trash me-2"></i>Delete Profile
+        </button>
+      </div>
+    </div>
+
+    <!-- Template Switcher -->
+    <ng-template #templateSwitch>
+      <!-- Edit Template -->
+      <ng-container *ngIf="editMode; else confirmation">
+        <form [formGroup]="editForm" (ngSubmit)="saveChanges()" class="p-3 bg-light rounded-3">
+          <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="name" formControlName="name" placeholder="Name" />
+            <label for="name">Name</label>
+          </div>
+          <div class="form-floating mb-3">
+            <input type="email" class="form-control" id="email" formControlName="email" placeholder="Email" />
+            <label for="email">Email</label>
+          </div>
+          <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="phone" formControlName="phone" placeholder="Phone" />
+            <label for="phone">Phone</label>
+          </div>
+          <div class="form-floating mb-3">
+            <input type="password" class="form-control" id="password" formControlName="password" placeholder="Password" />
+            <label for="password">Password</label>
+          </div> 
+          <div *ngIf="editForm.get('password')?.touched && editForm.get('password')?.invalid">
+            <small class="text-danger" *ngIf="editForm.get('password')?.errors?.['required']">&nbsp;&#8226;&nbsp;Password is required.</small>
+          </div>
+
+          
+          <div class="d-flex justify-content-between mt-4 gap-3">
+            <button type="button" class="btn btn-outline-secondary btn-lg w-100 fw-semibold" (click)="cancelEdit()">
+              <i class="bi bi-x-circle me-2"></i>Cancel
+            </button>
+            <button type="submit" class="btn btn-success btn-lg w-100 fw-semibold">
+              <i class="bi bi-check-circle me-2"></i>Save Changes
+            </button>
+          </div>
+        </form>
+      </ng-container>
+
+      <!-- Delete Confirmation Template -->
+      <ng-template #confirmation>
+        <div class="text-center p-4 bg-light rounded-3">
+          <h4 class="text-danger fw-bold mb-4">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>Are you sure you want to delete your profile?
+          </h4>
+          <p class="text-muted mb-4">This action cannot be undone.</p>
+          <div class="d-flex justify-content-between gap-3">
+            <button class="btn btn-outline-secondary btn-lg w-100 fw-semibold" (click)="cancelDelete()">
+              <i class="bi bi-x-circle me-2"></i>No, Cancel
+            </button>
+            <button class="btn btn-danger btn-lg w-100 fw-semibold" (click)="confirmDelete()">
+              <i class="bi bi-trash me-2"></i>Yes, Delete
+            </button>
+          </div>
+        </div>
+      </ng-template>
+    </ng-template>
+  </div>
+</div>
+</div>

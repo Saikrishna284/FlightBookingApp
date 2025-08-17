@@ -1,0 +1,53 @@
+<app-header></app-header>
+
+<div class="container mt-5">
+  <div class="card shadow-lg border-0 p-4 mx-auto" style="max-width: 500px;">
+    <h2 class="text-center mb-4 text-dark">Secure Payment</h2>
+
+    <!-- Booking Summary -->
+    <div class="bg-light rounded-3 p-3 mb-4 border">
+      <h5 class="text-secondary fw-semibold mb-3">Booking Summary</h5>
+      <p class="mb-2"><span class="text-muted">Class :&nbsp;&nbsp;</span> <strong>{{ bookingData.class }}</strong></p>
+      <p class="mb-2"><span class="text-muted">No of Tickets :&nbsp;&nbsp;</span> <strong>{{ bookingData.noOfTickets }}</strong></p>
+      <p class="mb-0"><span class="text-muted">Total Amount :&nbsp;&nbsp;</span> <strong class="text-success">₹{{ totalAmount }}</strong></p>
+    </div>
+
+    <!-- Payment Form -->
+    <form [formGroup]="paymentForm" class="needs-validation" novalidate>
+      <div class="mb-4">
+        <label for="paymentMethod" class="form-label fw-bold">Payment Method</label>
+        <select
+          id="paymentMethod"
+          class="form-select form-select-lg rounded-3 shadow-sm"
+          formControlName="paymentMethod"
+          [ngClass]="{
+            'is-invalid': paymentForm.get('paymentMethod')?.invalid && paymentForm.get('paymentMethod')?.touched
+          }"
+        >
+          <option value="" disabled selected>Select a payment method</option>
+          <option value="UPI">UPI</option>
+          <option value="Credit Card">Credit Card</option>
+          <option value="Debit Card">Debit Card</option>
+          <option value="Net Banking">Net Banking</option>
+        </select>
+        <div
+          class="invalid-feedback"
+          *ngIf="paymentForm.get('paymentMethod')?.invalid && paymentForm.get('paymentMethod')?.touched"
+        >
+          Please select a payment method.
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-success w-100 py-3 fw-bold rounded-3 shadow-sm btn-hover"
+        (click)="submitBooking()"
+        [disabled]="paymentForm.invalid"
+      >
+        <span class="d-flex align-items-center justify-content-center">
+          <i class="bi bi-lock-fill me-2"></i> Pay Securely
+        </span>
+      </button>
+    </form>
+  </div>
+</div>
